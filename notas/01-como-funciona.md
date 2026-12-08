@@ -225,6 +225,8 @@ El working directory contiene las ediciones; el índice contiene exactamente la 
 
 `git restore --staged archivo` saca el cambio del índice sin borrar el trabajo. `git restore archivo` reemplaza el contenido de trabajo por el índice y descarta las ediciones no preparadas: conviene revisar el diff primero. `git revert HASH` agrega un commit inverso y conserva la historia compartida; `reset --hard` y un force push pueden borrar trabajo y reescribir la base sobre la que colaboran otros.
 
+Se ejecutó la práctica de las tres zonas con dos hunks reales y se verificó que solo uno estaba preparado: [git-tres-zonas.txt](evidencias/git-tres-zonas.txt). Se publicó el commit temporal `dc1d201` y luego se revirtió con `0cfe383`, conservando ambos en el remoto: [git-revert.txt](evidencias/git-revert.txt). El archivo de práctica volvió a su contenido correcto.
+
 ### Deploy
 
 Repositorio: [tbalbini/radar-restaurantes-lima](https://github.com/tbalbini/radar-restaurantes-lima).
@@ -238,6 +240,7 @@ Sitio: [Radar de Restaurantes Lima](https://tbalbini.github.io/radar-restaurante
 - Una rama es un puntero a un commit. `git log --graph --all --oneline` muestra la bifurcación y el regreso de cada rama; el merge tiene dos padres. El conflicto no es un tipo especial de commit, es una situación que se resuelve antes de crear el merge.
 - La laptop prepara archivos, commits y push. Los servidores de GitHub ejecutan el workflow, instalan dependencias, verifican y construyen; Pages sirve el artefacto. La laptop no tiene que permanecer encendida.
 - El resumen de publicación y los resultados finales se guardan en `evidencias/publicacion.json` y `evidencias/git-historia.txt` tras verificar el despliegue.
+- La instalación congelada y el build se ejecutaron también en un clon limpio independiente: [clon-limpio.txt](evidencias/clon-limpio.txt).
 
 ## Referencias primarias consultadas
 

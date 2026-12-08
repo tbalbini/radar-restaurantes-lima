@@ -37,7 +37,7 @@ export function renderResults(restaurants, total) {
     card.querySelector('.card-rating').textContent = restaurant.rating.toFixed(1);
     card.querySelector('.card-delivery').textContent = `${restaurant.deliveryMin} min`;
     const price = card.querySelector('.card-price');
-    price.textContent = 'S/'.repeat(restaurant.priceLevel);
+    price.textContent = Array(restaurant.priceLevel).fill('S/').join(' ');
     price.setAttribute('aria-label', `Nivel de precio ${restaurant.priceLevel} de 3`);
     card.querySelector('.card-good').hidden = !hasGoodExperience(restaurant);
     fragment.append(card);

@@ -14,7 +14,7 @@ test('carga 40 cards con exactamente dos solicitudes de datos y sin errores JS',
   const requests = [], errors = [];
   page.on('request', (request) => { if (['fetch', 'xhr'].includes(request.resourceType())) requests.push(request.url()); });
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.restaurant-card')).toHaveCount(40);
   await expect(page.locator('#weather-temperature')).toHaveText('22°C');
   await expect(page.locator('#kpi-count')).toHaveText('40');
@@ -25,7 +25,7 @@ test('carga 40 cards con exactamente dos solicitudes de datos y sin errores JS',
 });
 
 test('KPIs coinciden con conteos independientes en dos combinaciones', async ({ page }, testInfo) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.restaurant-card')).toHaveCount(40);
   for (const { district, openOnly } of [{ district: 'Miraflores', openOnly: true }, { district: 'Barranco', openOnly: false }]) {
     await page.getByRole('combobox', { name: 'Distrito', exact: true }).selectOption(district);
@@ -41,7 +41,7 @@ test('KPIs coinciden con conteos independientes en dos combinaciones', async ({ 
 });
 
 test('texto, categoría, orden, reset y URL compartida funcionan juntos', async ({ page }) => {
-  await page.goto('/?district=Surco&category=Criolla&q=sazon&openOnly=on&sort=delivery');
+  await page.goto('./?district=Surco&category=Criolla&q=sazon&openOnly=on&sort=delivery');
   await expect(page.locator('.restaurant-card')).toHaveCount(1);
   await expect(page.locator('.card-name')).toHaveText('Sazón de Patio');
   await page.getByRole('button', { name: 'Limpiar filtros', exact: true }).click();
@@ -62,14 +62,14 @@ test('texto, categoría, orden, reset y URL compartida funcionan juntos', async 
 });
 
 test('datos inválidos de URL se normalizan sin romper la carga', async ({ page }) => {
-  await page.goto('/?district=Inventado&category=Inventada&sort=desconocido&openOnly=false');
+  await page.goto('./?district=Inventado&category=Inventada&sort=desconocido&openOnly=false');
   await expect(page.locator('.restaurant-card')).toHaveCount(40);
   await expect(page).not.toHaveURL(/Inventado|Inventada|desconocido|openOnly/);
 });
 
 test('un fallo del clima no afecta restaurantes y permite reintentar', async ({ page }) => {
   await page.route('https://api.open-meteo.com/**', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.restaurant-card')).toHaveCount(40);
   await expect(page.locator('#weather-status')).toContainText('El clima no está disponible');
   await page.route('https://api.open-meteo.com/**', (route) => route.fulfill({ json: weather }));
@@ -79,7 +79,7 @@ test('un fallo del clima no afecta restaurantes y permite reintentar', async ({ 
 
 test('un HTTP 500 de datos muestra error y reintento recupera la lista', async ({ page }) => {
   await page.route('**/data/restaurants.json', (route) => route.fulfill({ status: 500, body: 'Error' }));
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('#message-title')).toHaveText('No pudimos cargar los restaurantes');
   await expect(page.locator('#weather-temperature')).toHaveText('22°C');
   await page.unroute('**/data/restaurants.json');
@@ -93,7 +93,7 @@ test('se ven ambos estados de carga con respuestas demoradas', async ({ page }) 
   const weatherGate = new Promise((resolve) => { releaseWeather = resolve; });
   await page.route('**/data/restaurants.json', async (route) => { await dataGate; await route.fulfill({ json: payload }); });
   await page.route('https://api.open-meteo.com/**', async (route) => { await weatherGate; await route.fulfill({ json: weather }); });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('#message-title')).toHaveText('Preparando tu radar');
   await expect(page.locator('#weather-status')).toHaveText('Consultando el cielo de Lima…');
   releaseData(); releaseWeather();
@@ -105,7 +105,7 @@ test('datos externos se muestran como texto y los badges obedecen los umbrales',
   const rows = structuredClone(payload);
   rows.restaurants[0].name = '<img src=x onerror=alert(1)>';
   await page.route('**/data/restaurants.json', (route) => route.fulfill({ json: rows }));
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.card-name', { hasText: '<img src=x onerror=alert(1)>' })).toHaveCount(1);
   await expect(page.locator('.card-name img')).toHaveCount(0);
   await expect(page.locator('.card-good:visible')).toHaveCount(rows.restaurants.filter((r) => r.rating >= 4.3 && r.deliveryMin <= 35).length);
@@ -114,7 +114,7 @@ test('datos externos se muestran como texto y los badges obedecen los umbrales',
 test('accesibilidad automática y teclado en tema claro y oscuro', async ({ page }, testInfo) => {
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme });
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('.restaurant-card')).toHaveCount(40);
     await expect(page.locator('#weather-temperature')).toHaveText('22°C');
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

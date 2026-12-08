@@ -1,0 +1,38 @@
+commit dc1d201b1edf9654fa504d513cc8842ad87fd365
+Author:     tbalbini <ma.balbino@alum.up.edu.pe>
+AuthorDate: Mon Dec 7 23:06:27 2026 -0500
+Commit:     tbalbini <ma.balbino@alum.up.edu.pe>
+CommitDate: Mon Dec 7 23:06:27 2026 -0500
+
+    docs: publicar cambio temporal para practicar revert seguro
+
+diff --git a/notas/practica-git.md b/notas/practica-git.md
+index 9e295ba..9c360ef 100644
+--- a/notas/practica-git.md
++++ b/notas/practica-git.md
+@@ -5,3 +5,5 @@ Se editaron dos regiones separadas de este archivo y se ejecutó `git add -p`: s
+ `git diff --staged` mostró solo la primera región y `git diff` mostró la segunda. `git restore --staged` vació el índice manteniendo las ediciones. `git restore` devolvió el archivo a su versión original.
+ 
+ La salida completa está en [git-tres-zonas.txt](evidencias/git-tres-zonas.txt). La prueba descartó únicamente sus propios cambios de demostración.
++
++Nota temporal del ejercicio: esta línea se publicará y luego se deshará con un nuevo commit.
+commit 0cfe3839097a291782750a3984708c3bac0d2b8c
+Author:     tbalbini <ma.balbino@alum.up.edu.pe>
+AuthorDate: Mon Dec 7 23:06:29 2026 -0500
+Commit:     tbalbini <ma.balbino@alum.up.edu.pe>
+CommitDate: Mon Dec 7 23:06:29 2026 -0500
+
+    Revert "docs: publicar cambio temporal para practicar revert seguro"
+    
+    This reverts commit dc1d201b1edf9654fa504d513cc8842ad87fd365.
+
+diff --git a/notas/practica-git.md b/notas/practica-git.md
+index 9c360ef..9e295ba 100644
+--- a/notas/practica-git.md
++++ b/notas/practica-git.md
+@@ -5,5 +5,3 @@ Se editaron dos regiones separadas de este archivo y se ejecutó `git add -p`: s
+ `git diff --staged` mostró solo la primera región y `git diff` mostró la segunda. `git restore --staged` vació el índice manteniendo las ediciones. `git restore` devolvió el archivo a su versión original.
+ 
+ La salida completa está en [git-tres-zonas.txt](evidencias/git-tres-zonas.txt). La prueba descartó únicamente sus propios cambios de demostración.
+-
+-Nota temporal del ejercicio: esta línea se publicará y luego se deshará con un nuevo commit.

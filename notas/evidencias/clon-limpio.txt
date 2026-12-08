@@ -1,0 +1,36 @@
+$ git clone --no-local /Users/miguelangelbalbin/Desktop/Web Development Foundations /var/folders/b9/fj8v8lss4qz6qdz480m0kzv80000gn/T/radar-clon-limpio-ag82ejv8
+Cloning into '/var/folders/b9/fj8v8lss4qz6qdz480m0kzv80000gn/T/radar-clon-limpio-ag82ejv8'...
+
+$ pnpm install --frozen-lockfile
+(node:24073) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +21
++++++++++++++++++++++
+Progress: resolved 21, reused 21, downloaded 0, added 21, done
+
+devDependencies:
++ @axe-core/playwright 4.14.1
++ @playwright/test 1.65.2
++ vite 8.4.1
+
+Done in 431ms
+
+$ pnpm build
+
+> radar-restaurantes-lima@1.0.0 build /private/var/folders/b9/fj8v8lss4qz6qdz480m0kzv80000gn/T/radar-clon-limpio-ag82ejv8
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 9 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  7.79 kB │ gzip: 2.73 kB
+dist/assets/index-CFIe7z2T.css  12.60 kB │ gzip: 3.52 kB
+dist/assets/index-e2TyP6wE.js    9.00 kB │ gzip: 3.47 kB
+
+✓ built in 601ms
+
+Verificado: dist/index.html y dist/data/restaurants.json existen.
