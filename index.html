@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c44926" />
+    <meta name="description" content="Explora 40 restaurantes ficticios de Lima. Compara ratings, entregas y disponibilidad con filtros y clima en vivo." />
+    <title>Radar — Restaurantes de Lima</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#explorar">Saltar a restaurantes</a>
+    <header class="site-header">
+      <a class="logo" href="./" aria-label="Radar de Restaurantes Lima, inicio">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="3"/><path d="M20 20 33 7"/></svg>
+        radar<span class="logo-divider"></span><span class="logo-place">Lima</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a class="nav-active" href="#explorar">Explorar</a>
+        <a href="#acerca">Sobre el radar</a>
+      </nav>
+      <span class="demo-label">Proyecto de demostración</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <header class="intro-copy">
+          <p class="eyebrow">TU PRÓXIMA BUENA ELECCIÓN</p>
+          <h1 id="page-title">Lima tiene buen gusto.</h1>
+          <p class="intro-description">Encuentra ese lugar donde todo se alinea:<br class="desktop-break" /> buena comida, buena experiencia y menos espera.</p>
+          <p class="location-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>5 distritos <span>·</span> 8 categorías <span>·</span> 40 posibilidades</p>
+        </header>
+        <aside class="weather" aria-labelledby="weather-title" aria-busy="true">
+          <header class="weather-heading"><h2 id="weather-title">Lima, ahora</h2><span class="live-label">CLIMA EN VIVO</span></header>
+          <p id="weather-status" class="weather-status" role="status">Consultando el cielo de Lima…</p>
+          <section id="weather-current" hidden aria-label="Condiciones actuales">
+            <p class="weather-reading"><span id="weather-icon" aria-hidden="true">☀</span><strong id="weather-temperature"></strong><span id="weather-description"></span></p>
+            <p class="weather-detail" id="weather-updated"></p>
+          </section>
+          <button id="weather-retry" class="text-button" type="button" hidden>Reintentar clima</button>
+          <a class="weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Datos meteorológicos de Open-Meteo</a>
+        </aside>
+      </section>
+
+      <section class="kpis" aria-label="Indicadores de los restaurantes filtrados" aria-busy="true">
+        <article class="kpi"><p>Restaurantes visibles <span class="kpi-icon" aria-hidden="true">⌖</span></p><strong id="kpi-count">—</strong><small>opciones para explorar</small></article>
+        <article class="kpi"><p>Rating promedio <span class="kpi-icon" aria-hidden="true">☆</span></p><strong id="kpi-rating">—</strong><small>de 5 puntos posibles</small></article>
+        <article class="kpi"><p>Entrega promedio <span class="kpi-icon" aria-hidden="true">◷</span></p><strong id="kpi-delivery">—</strong><small>minutos hasta tu puerta</small></article>
+        <article class="kpi"><p>Abiertos ahora <span class="kpi-icon" aria-hidden="true">◉</span></p><strong id="kpi-open">—</strong><small>del total visible · dato ficticio</small></article>
+      </section>
+
+      <section id="explorar" class="explore" aria-labelledby="explore-title">
+        <header class="section-heading"><section><p class="eyebrow">DESCUBRE TU SIGUIENTE FAVORITO</p><h2 id="explore-title">Restaurantes en el radar</h2></section><p class="section-note">Un buen plan empieza por elegir bien.</p></header>
+        <form id="filters" class="filters" role="search" aria-label="Filtrar restaurantes">
+          <label class="search-field">Buscar restaurante<span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input name="q" type="search" placeholder="Un nombre, un antojo…" autocomplete="off" /></span></label>
+          <label>Distrito<select name="district"><option value="">Todos los distritos</option></select></label>
+          <label>Categoría<select name="category"><option value="">Todas las categorías</option></select></label>
+          <label class="open-control"><input type="checkbox" name="openOnly" /><span class="switch" aria-hidden="true"></span>Solo abiertos</label>
+          <button class="reset-button" type="reset">Limpiar filtros</button>
+        </form>
+
+        <header class="results-toolbar">
+          <p id="results-summary" role="status">Cargando los 40 restaurantes…</p>
+          <label class="sort-control">Ordenar por<select name="sort" form="filters"><option value="rating">Mejor rating</option><option value="delivery">Menor tiempo de entrega</option><option value="name">Nombre: A–Z</option><option value="orders">Más pedidos</option></select></label>
+        </header>
+        <section id="restaurant-grid" class="restaurant-grid" aria-label="Resultados" aria-busy="true"></section>
+        <section id="data-message" class="data-message" role="status"><span class="message-icon" aria-hidden="true">⌕</span><h3 id="message-title">Preparando tu radar</h3><p id="message-description">Estamos cargando los restaurantes de Lima.</p><button id="data-action" class="primary-button" type="button" hidden>Reintentar</button></section>
+      </section>
+
+      <aside id="acerca" class="about" aria-labelledby="about-title">
+        <span class="about-symbol" aria-hidden="true">✧</span>
+        <section><h2 id="about-title">La fórmula de una buena experiencia</h2><p>Rating de <strong>4.3 o más</strong> y entrega en <strong>35 minutos o menos</strong>. Busca la insignia verde en las tarjetas y encuentra las opciones que cumplen ambos criterios.</p></section>
+        <span class="badge badge-good">✧ Buena experiencia</span>
+      </aside>
+    </main>
+
+    <footer class="site-footer page-shell"><section><a class="footer-brand" href="./">radar<span> / Lima</span></a><p>Explora con curiosidad. Elige con datos.</p></section><p>40 restaurantes ficticios · Clima real de Open-Meteo<br />Proyecto integrador · Web Development Foundations</p></footer>
+
+    <template id="restaurant-template">
+      <article class="restaurant-card">
+        <header class="card-top"><span class="category-art" aria-hidden="true"></span><span class="availability"></span></header>
+        <p class="card-category"></p>
+        <h3 class="card-name"></h3>
+        <p class="card-location"></p>
+        <section class="card-metrics" aria-label="Valoración y entrega"><p><span class="star" aria-hidden="true">★</span><strong class="card-rating"></strong><span class="metric-caption">rating</span></p><p><span aria-hidden="true">◷</span><strong class="card-delivery"></strong><span class="metric-caption">entrega</span></p></section>
+        <footer class="card-footer"><span class="card-price"></span><span class="badge badge-good card-good" hidden>✧ Buena experiencia</span></footer>
+      </article>
+    </template>
+    <noscript><p class="noscript-notice">Activa JavaScript para cargar los restaurantes, calcular indicadores y consultar el clima.</p></noscript>
+  </body>
+</html>
