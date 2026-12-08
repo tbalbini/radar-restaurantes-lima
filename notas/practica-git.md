@@ -1,19 +1,7 @@
 # Práctica reversible de Git
 
-Prueba A: original
+Se editaron dos regiones separadas de este archivo y se ejecutó `git add -p`: se preparó la primera y se dejó la segunda sin preparar.
 
-Este archivo permite comprobar las tres zonas de Git.
+`git diff --staged` mostró solo la primera región y `git diff` mostró la segunda. `git restore --staged` vació el índice manteniendo las ediciones. `git restore` devolvió el archivo a su versión original.
 
-El working directory conserva las ediciones.
-
-El índice prepara la próxima instantánea.
-
-HEAD apunta al último commit.
-
-Los cambios se revisan antes de descartarlos.
-
-La selección por hunks es independiente por región.
-
-No se modifica código de la aplicación en este ejercicio.
-
-Prueba B: original
+La salida completa está en [git-tres-zonas.txt](evidencias/git-tres-zonas.txt). La prueba descartó únicamente sus propios cambios de demostración.

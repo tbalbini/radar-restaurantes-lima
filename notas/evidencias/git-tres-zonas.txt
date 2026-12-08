@@ -1,0 +1,74 @@
+$ git diff -- notas/practica-git.md
+diff --git a/notas/practica-git.md b/notas/practica-git.md
+index ca6cf1d..969eebb 100644
+--- a/notas/practica-git.md
++++ b/notas/practica-git.md
+@@ -1,6 +1,6 @@
+ # Práctica reversible de Git
+ 
+-Prueba A: original
++Prueba A: editada
+ 
+ Este archivo permite comprobar las tres zonas de Git.
+ 
+@@ -16,4 +16,4 @@ La selección por hunks es independiente por región.
+ 
+ No se modifica código de la aplicación en este ejercicio.
+ 
+-Prueba B: original
++Prueba B: editada
+
+$ git -c color.ui=false add -p notas/practica-git.md
+diff --git a/notas/practica-git.md b/notas/practica-git.md
+index ca6cf1d..969eebb 100644
+--- a/notas/practica-git.md
++++ b/notas/practica-git.md
+@@ -1,6 +1,6 @@
+ # Práctica reversible de Git
+ 
+-Prueba A: original
++Prueba A: editada
+ 
+ Este archivo permite comprobar las tres zonas de Git.
+ 
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? @@ -16,4 +16,4 @@ La selección por hunks es independiente por región.
+ 
+ No se modifica código de la aplicación en este ejercicio.
+ 
+-Prueba B: original
++Prueba B: editada
+(2/2) Stage this hunk [y,n,q,a,d,K,g,/,e,p,?]? 
+
+$ git diff --staged -- notas/practica-git.md
+diff --git a/notas/practica-git.md b/notas/practica-git.md
+index ca6cf1d..b85712e 100644
+--- a/notas/practica-git.md
++++ b/notas/practica-git.md
+@@ -1,6 +1,6 @@
+ # Práctica reversible de Git
+ 
+-Prueba A: original
++Prueba A: editada
+ 
+ Este archivo permite comprobar las tres zonas de Git.
+ 
+
+$ git diff -- notas/practica-git.md
+diff --git a/notas/practica-git.md b/notas/practica-git.md
+index b85712e..969eebb 100644
+--- a/notas/practica-git.md
++++ b/notas/practica-git.md
+@@ -16,4 +16,4 @@ La selección por hunks es independiente por región.
+ 
+ No se modifica código de la aplicación en este ejercicio.
+ 
+-Prueba B: original
++Prueba B: editada
+
+$ git restore --staged notas/practica-git.md
+
+$ git diff --staged -- notas/practica-git.md
+
+$ git restore notas/practica-git.md
+
+Verificado: solo el primer hunk estuvo en staging; restore --staged preservó el trabajo; restore recuperó el archivo original.
