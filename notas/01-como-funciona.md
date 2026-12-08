@@ -2,7 +2,7 @@
 
 Fecha: 7 de diciembre de 2026, zona America/Lima.
 
-Implementación realizada en una carpeta vacía. No se recibió `radar-restaurantes-kit.zip`; se creó un dataset propio de 40 restaurantes ficticios, sin consultar una solución de referencia. Este documento registra resultados observados y separa las explicaciones de las pruebas ejecutadas.
+La primera entrega se realizó en una carpeta vacía y sin el ZIP de inicio. Al recibir posteriormente `radar-restaurantes-kit`, se compararon su starter y su solución de referencia con la implementación. La versión actual utiliza **los datos originales exactos del kit** y el contrato documentado aquí. El contraste completo está en [02-revision-starter-kit.md](02-revision-starter-kit.md). Este documento registra resultados observados y separa las explicaciones de las pruebas ejecutadas.
 
 ## Fase 1 — De una URL a un JSON
 
@@ -74,34 +74,35 @@ Salidas: [http-latitud-invalida.txt](evidencias/http-latitud-invalida.txt), [dns
 | `current.temperature_2m` | number | Temperatura a dos metros, en °C |
 | `current.weather_code` | number | Código WMO |
 
-Esta respuesta exitosa no contiene boolean, null ni array. La respuesta de error sí contiene un boolean (`error: true`). El archivo de restaurantes contiene un array (`restaurants`) y booleanos (`isOpen`, `meta.fictional`). `null` es un valor JSON válido para ausencia explícita; en los KPIs vacíos se usa internamente para que la interfaz muestre «—» y no un promedio ficticio de cero.
+Esta respuesta exitosa no contiene boolean, null ni array. La respuesta de error sí contiene un boolean (`error: true`). El archivo de restaurantes contiene un array (`restaurants`) y booleanos (`isOpen`). `null` es un valor JSON válido para ausencia explícita; en los KPIs vacíos se usa internamente para que la interfaz muestre «—» y no un promedio ficticio de cero. La petición de clima del producto también incluye ahora `relative_humidity_2m` (porcentaje de humedad) y `precipitation` (milímetros); ambos son números. Las salidas originales de curl se conservan como evidencia histórica de la consulta de la Fase 1.
 
 ### Contrato de restaurantes
 
-Raíz: objeto con `meta` (metadatos de demostración) y `restaurants` (array de 40 objetos). `validateRestaurants` valida el límite de confianza antes del render.
+Raíz original del kit: objeto con `generatedAt: "2026-12-01"`, `currency: "PEN"` y `restaurants` (array de 40 objetos). `validateRestaurants` valida el límite de confianza antes del render. Se verifica mediante SHA-256 que el archivo conserva exactamente los bytes del starter y de la referencia.
 
 | Campo por restaurante | Tipo | Unidad / regla | Ejemplo |
 | --- | --- | --- | --- |
-| `id` | string | Único, no vacío y estable | `rest-001` |
-| `name` | string | Nombre ficticio, no vacío | Brasa del Barrio |
-| `district` | string | Distrito de Lima | Miraflores |
-| `category` | string | Categoría gastronómica | Parrillas |
-| `rating` | number | Puntos de 0 a 5 | 4.7 |
-| `deliveryMin` | number | Minutos, mayor que cero | 25 |
-| `isOpen` | boolean | Disponibilidad ficticia | true |
-| `priceLevel` | number | Entero de 1 a 3; nivel relativo, no precio en soles | 1 |
-| `orders30d` | number | Pedidos de los últimos 30 días; entero ≥ 0 | 120 |
+| `id` | string | Llave primaria única: `r` + tres dígitos | `r001` |
+| `name` | string | Nombre ficticio, no vacío | La Brasa de Don Lucho |
+| `district` | string | Distrito de Lima | San Borja |
+| `category` | string | Categoría gastronómica | Pollo a la brasa |
+| `rating` | number | Puntos de 0 a 5 | 4.2 |
+| `deliveryMinutes` | number | Minutos, mayor que cero | 31 |
+| `deliveryFee` | number | Costo de envío en PEN, ≥ 0; cero se muestra como Gratis | 2.9 |
+| `isOpen` | boolean | Disponibilidad ficticia | false |
+| `orders30d` | number | Pedidos de los últimos 30 días; entero ≥ 0 | 1560 |
 
-Comprobación: 40 registros y 40 IDs únicos; 5 distritos y 8 categorías. La comprobación se repite en `tests/logic.test.js`.
+Comprobación: 40 registros y 40 IDs únicos; 8 distritos y 8 categorías. La comprobación se repite en `tests/logic.test.js`. Ninguno de los nueve campos obligatorios debe ser `null`, en particular la llave primaria `id`.
 
 ### Checkpoints
 
 - **CORS:** el navegador bloquea el acceso del JavaScript a una respuesta de otro origen si el servidor no lo autoriza. No es una restricción de curl ni una forma de autenticar una API. Un GET simple puede alcanzar al servidor aunque el navegador luego impida leer la respuesta.
 - **BigQuery:** una clave privada en el cliente quedaría expuesta en el código o Network. Se usaría un backend que custodie credenciales y aplique autorización; los flujos OAuth para usuarios requieren un diseño distinto, no pegar una clave de servicio en JavaScript.
+- **HTTP frente a HTTPS:** HTTPS agrega autenticación del servidor y cifrado del transporte mediante TLS. HTTP transmite el contenido sin esa protección. En ambos casos el navegador sigue siendo cliente y aplica las reglas de origen.
 
 ## Fase 2 — HTML, DOM y estado
 
-`index.html` usa `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `form` y `template`. Cada control tiene una etiqueta; el orden también está asociado al formulario por `form="filters"`. Hay enlace para saltar a los resultados, foco visible, anuncios de estado y un aviso para JavaScript desactivado.
+`index.html` usa `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `form` y `template`. Los resultados son una lista `ul` con un `li` por tarjeta; las cuatro métricas de cada restaurante se organizan en `dl`, `dt` y `dd`. Cada control tiene una etiqueta; el orden también está asociado al formulario por `form="filters"`. Hay enlace para saltar a los resultados, foco visible, anuncios de estado y un aviso para JavaScript desactivado.
 
 La fuente inicial contiene la plantilla y los mensajes de carga. El DOM que muestra Elements contiene las 40 tarjetas clonadas y los KPIs calculados: «Ver código fuente» no incorpora las mutaciones posteriores.
 
@@ -117,7 +118,7 @@ El estado conserva `all` y la disponibilidad de los datos. `readFilters`, `apply
 
 Se probó un nombre malicioso `<img src=x onerror=alert(1)>`: se muestra literalmente; no se crea ninguna imagen ni se ejecuta código. No se usa `innerHTML`.
 
-Los eventos `input` y `change` recalculan la vista. El `select` de orden, ubicado fuera del formulario, tiene un listener propio porque la asociación mediante `form` no cambia su ascendencia en el DOM. `reset` usa `setTimeout(update, 0)`: deja terminar la acción predeterminada del navegador antes de leer controles ya restablecidos.
+Los eventos `input` y `change` recalculan la vista. El `select` de orden, ubicado fuera del formulario, tiene un listener propio porque la asociación mediante `form` no cambia su ascendencia en el DOM. `reset` usa `setTimeout(update, 0)`: deja terminar la acción predeterminada del navegador antes de leer controles ya restablecidos. Se cancela el evento `submit` con `preventDefault` para que Enter no recargue la página. Los valores de orden coinciden con el kit (`rating-desc`, `delivery-asc`, `orders-desc`, `name-asc`); los enlaces publicados con los nombres anteriores se normalizan al leerlos.
 
 El clima tiene su propio `try/catch`, timeout de 10 segundos y reintento. Los datos locales tienen timeout de 12 segundos, validación de forma y valores, y estados de carga, error y vacío. Un error de cualquiera de los dos recursos no detiene el otro.
 
@@ -127,10 +128,12 @@ Los cálculos de la tabla se hicieron con Python sobre el JSON y se contrastaron
 
 | Filtros | Visibles | Rating | Entrega | Abiertos |
 | --- | --- | --- | --- | --- |
-| Miraflores + solo abiertos | 6 | 25.5 / 6 = **4.3** mostrado | 205 / 6 = **34** min mostrado | 6 / 6 = **100%** |
-| Barranco, abiertos y cerrados | 8 | 35.7 / 8 = **4.5** mostrado | 255 / 8 = **32** min mostrado | 6 / 8 = **75%** |
+| Miraflores + solo abiertos | 4 | 17.1 / 4 = **4.3** mostrado | 147 / 4 = **37** min mostrado | 4 / 4 = **100%** |
+| Lince, abiertos y cerrados | 7 | 30.4 / 7 = **4.3** mostrado | 233 / 7 = **33** min mostrado | 5 / 7 = **71%** |
 
 El rating se muestra con un decimal; los minutos y porcentajes, como enteros. La buena experiencia usa los valores originales: rating ≥ 4.3 y entrega ≤ 35. El redondeo visual no cambia los umbrales.
+
+`computeKpis` devuelve el contrato del kit: `{ count, avgRating, avgDelivery, pctOpen }`; `pctOpen` es una fracción entre cero y uno, formateada mediante `Intl.NumberFormat('es-PE', { style: 'percent' })`. El envío se formatea como moneda PEN y los pedidos como número entero con el mismo locale.
 
 ### Checkpoints
 
@@ -252,4 +255,4 @@ Sitio: [Radar de Restaurantes Lima](https://tbalbini.github.io/radar-restaurante
 
 ## Límites y diferencias respecto al taller
 
-Se reconstruyó el starter porque el ZIP no estaba disponible. El PR de la tercera rama incorpora la verificación; el badge de buena experiencia ya formaba parte de la implementación inicial. Las prácticas de navegador se cubren con pruebas, capturas y registros reproducibles; no se atribuyen observaciones manuales no realizadas. Las extensiones opcionales (rating ponderado, gráfico, pronóstico horario y backend) quedan fuera del producto obligatorio.
+La primera entrega reconstruyó el starter porque el ZIP aún no estaba disponible. La revisión posterior lo alinea con el archivo original y documenta los cambios sin reescribir el historial. El PR de la tercera rama incorpora la verificación; el badge de buena experiencia ya formaba parte de la implementación inicial. Las prácticas de navegador se cubren con pruebas, capturas y registros reproducibles; no se atribuyen observaciones manuales no realizadas. El registro de DevTools de la primera entrega se mantiene identificado como histórico. Las extensiones opcionales (rating ponderado, gráfico, pronóstico horario y backend) quedan fuera del producto obligatorio.

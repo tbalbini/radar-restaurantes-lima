@@ -1,3 +1,6 @@
+EVIDENCIA HISTÓRICA: primera entrega, anterior a la incorporación del starter kit.
+La verificación actual se documenta en publico-desktop.json y publico-mobile.json.
+
 Observación de DevTools en Google Chrome for Testing, realizada mediante la interfaz nativa.
 URL: https://tbalbini.github.io/radar-restaurantes-lima/
 Filtro: resource-type:fetch

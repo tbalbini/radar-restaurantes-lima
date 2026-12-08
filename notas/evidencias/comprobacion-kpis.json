@@ -3,58 +3,52 @@
     "district": "Miraflores",
     "openOnly": true,
     "ids": [
-      "rest-001",
-      "rest-006",
-      "rest-011",
-      "rest-016",
-      "rest-031",
-      "rest-036"
+      "r005",
+      "r009",
+      "r027",
+      "r037"
     ],
     "names": [
-      "Brasa del Barrio",
-      "Forno de Barrio",
-      "La Huerta Urbana",
-      "Pan de Casa",
-      "Pan y Plancha",
-      "Patio de Carbón"
+      "El Pollo Dorado",
+      "La Red Marina",
+      "Maki Bar Lima",
+      "Dulce Limeña"
     ],
-    "count": 6,
-    "sumRating": 25.5,
-    "sumDelivery": 205,
-    "openCount": 6,
-    "averageRating": 4.25,
-    "averageDelivery": 34.166666666666664,
+    "count": 4,
+    "sumRating": 17.1,
+    "sumDelivery": 147,
+    "openCount": 4,
+    "averageRating": 4.275,
+    "averageDelivery": 36.75,
     "openPercent": 100.0
   },
   {
-    "district": "Barranco",
+    "district": "Lince",
     "openOnly": false,
     "ids": [
-      "rest-002",
-      "rest-007",
-      "rest-012",
-      "rest-017",
-      "rest-022",
-      "rest-027",
-      "rest-032",
-      "rest-037"
+      "r002",
+      "r003",
+      "r024",
+      "r025",
+      "r026",
+      "r028",
+      "r033"
     ],
     "names": [
-      "Marea Limeña",
-      "Entre Panes",
-      "Carboncito",
-      "Costa de Sal",
-      "La Masa Feliz",
-      "Raíz Natural",
-      "Dragón de Jade",
-      "Nikkei del Sol"
+      "Pollería El Leñador",
+      "Brasas del Sur",
+      "Pizzería Vesubio",
+      "Crust & Co",
+      "Nikkei Box",
+      "Sakura Roll",
+      "Quinoa Lab"
     ],
-    "count": 8,
-    "sumRating": 35.7,
-    "sumDelivery": 255,
-    "openCount": 6,
-    "averageRating": 4.4625,
-    "averageDelivery": 31.875,
-    "openPercent": 75.0
+    "count": 7,
+    "sumRating": 30.4,
+    "sumDelivery": 233,
+    "openCount": 5,
+    "averageRating": 4.3428571428571425,
+    "averageDelivery": 33.285714285714285,
+    "openPercent": 71.42857142857143
   }
 ]

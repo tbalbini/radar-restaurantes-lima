@@ -1,0 +1,43 @@
+{
+  "datasetSha256": {
+    "starter": "c7fac0dfb07178370f9706b7d927cbb190b71ed7ad67e2fdc8c469fd48f64373",
+    "reference": "c7fac0dfb07178370f9706b7d927cbb190b71ed7ad67e2fdc8c469fd48f64373",
+    "application": "c7fac0dfb07178370f9706b7d927cbb190b71ed7ad67e2fdc8c469fd48f64373"
+  },
+  "restaurants": 40,
+  "districts": [
+    "Barranco",
+    "Jesús María",
+    "Lince",
+    "Magdalena",
+    "Miraflores",
+    "San Borja",
+    "San Isidro",
+    "Surco"
+  ],
+  "categories": [
+    "Ceviche y mariscos",
+    "Chifa",
+    "Hamburguesas",
+    "Pizza",
+    "Pollo a la brasa",
+    "Postres y café",
+    "Saludable",
+    "Sushi y nikkei"
+  ],
+  "fields": [
+    "category",
+    "deliveryFee",
+    "deliveryMinutes",
+    "district",
+    "id",
+    "isOpen",
+    "name",
+    "orders30d",
+    "rating"
+  ],
+  "metadata": {
+    "generatedAt": "2026-12-01",
+    "currency": "PEN"
+  }
+}

@@ -63,7 +63,7 @@ h1 { margin-top: 12px; font-family: Georgia, "Times New Roman", serif; font-size
 .intro-description { margin-top: 20px; color: var(--muted); font-size: 1.0625rem; line-height: 1.65; }
 .location-line { display: flex; align-items: center; gap: 9px; margin-top: 24px; color: var(--muted); font-size: 0.8125rem; }
 .location-line svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.location-line > span { color: var(--brand); }
+.location-line > span[aria-hidden] { color: var(--brand); }
 .weather { flex: 0 1 320px; min-width: min(100%, 280px); padding: 24px; border: 1px solid var(--brand-line); border-radius: var(--radius); background: var(--brand-soft); }
 .weather-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .weather-heading h2 { font-size: 0.9375rem; font-weight: 650; }
@@ -76,7 +76,7 @@ h1 { margin-top: 12px; font-family: Georgia, "Times New Roman", serif; font-size
 .weather-detail, .weather-source { font-size: 0.75rem; color: var(--muted); }
 .weather-detail { margin-top: 14px; }
 .weather-source { display: block; margin-top: 14px; }
-.text-button { padding: 8px 0; background: transparent; color: var(--brand); text-decoration: underline; font-size: 0.875rem; }
+.text-button { padding: 8px 0; background: var(--transparent); color: var(--brand); text-decoration: underline; font-size: 0.875rem; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .kpi { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .kpi > p { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.875rem; }
@@ -106,16 +106,17 @@ label:has(select)::after { content: ""; position: absolute; bottom: 19px; right:
 .open-control input:checked + .switch { background: var(--brand); }
 .open-control input:checked + .switch::before { transform: translateX(14px); }
 .open-control input:focus-visible + .switch { outline: 3px solid var(--focus); outline-offset: 4px; }
-.reset-button { background: transparent; height: 44px; padding: 0; color: var(--brand); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; }
+.reset-button { background: var(--transparent); height: 44px; padding: 0; color: var(--brand); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; }
 .results-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 16px; margin-block: 24px 20px; }
 #results-summary { font-size: 0.875rem; color: var(--muted); }
 .sort-control { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--muted); font-weight: 400; }
 .sort-control select { width: auto; max-width: 225px; background: var(--surface); color: var(--text); }
-.restaurant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
-.restaurant-card { min-width: 0; padding: 24px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.restaurant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.restaurant-item { min-width: 0; }
+.restaurant-card { min-width: 0; height: 100%; padding: 24px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 12px; }
 .category-art { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; font-family: Georgia, serif; font-size: 2rem; line-height: 1; background: var(--brand-soft); color: var(--brand); }
-.category-art[data-category="Marina"], .category-art[data-category="Nikkei"] { background: var(--blue-soft); color: var(--blue); }
+.category-art[data-category="Ceviche y mariscos"], .category-art[data-category="Sushi y nikkei"] { background: var(--blue-soft); color: var(--blue); }
 .category-art[data-category="Saludable"] { background: var(--green-soft); color: var(--green); }
 .category-art[data-category="Chifa"] { background: var(--purple-soft); color: var(--purple); }
 .availability { color: var(--muted); background: var(--surface-subtle); padding: 4px 9px; border-radius: 20px; font-size: 0.75rem; }
@@ -124,13 +125,13 @@ label:has(select)::after { content: ""; position: absolute; bottom: 19px; right:
 .card-category { color: var(--muted); font-size: 0.75rem; margin-bottom: 4px; }
 .card-name { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.35px; overflow-wrap: anywhere; }
 .card-location { color: var(--muted); font-size: 0.875rem; margin-top: 3px; }
-.card-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
-.card-metrics p { display: flex; align-items: center; flex-wrap: wrap; column-gap: 6px; }
+.card-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 0; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+.card-metrics > div { display: flex; flex-direction: column; gap: 2px; }
+.card-metrics dt { color: var(--muted); font-size: 0.75rem; order: 1; }
+.card-metrics dd { display: flex; align-items: center; gap: 6px; margin: 0; }
 .card-metrics strong { font-size: 1rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .star { color: var(--gold); }
-.metric-caption { flex-basis: 100%; font-size: 0.75rem; color: var(--muted); padding-left: 21px; margin-top: 2px; }
 .card-footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding-top: 16px; }
-.card-price { color: var(--muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
 .badge { display: inline-block; border-radius: 6px; padding: 5px 8px; font-size: 0.75rem; font-weight: 550; line-height: 1.4; }
 .badge-good { background: var(--green-soft); color: var(--green); }
 .data-message { text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); padding: 56px 24px; background: var(--surface); }
