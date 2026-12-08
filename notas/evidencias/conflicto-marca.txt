@@ -1,0 +1,8 @@
+Conflicto real provocado entre main y style/color-marca:
+<<<<<<< HEAD
+  --brand: #bd4224;
+=======
+  --brand: #b84220;
+>>>>>>> style/color-marca
+
+Resolución: mantener #bd4224 de main por contraste; la variante se conserva en la rama y el merge.
