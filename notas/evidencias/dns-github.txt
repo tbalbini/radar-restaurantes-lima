@@ -1,0 +1,10 @@
+$ nslookup github.com
+Server:		200.48.225.130
+Address:	200.48.225.130#53
+
+Non-authoritative answer:
+Name:	github.com
+Address: 140.82.113.3
+
+
+Código de salida: 0

@@ -1,0 +1,60 @@
+[
+  {
+    "district": "Miraflores",
+    "openOnly": true,
+    "ids": [
+      "rest-001",
+      "rest-006",
+      "rest-011",
+      "rest-016",
+      "rest-031",
+      "rest-036"
+    ],
+    "names": [
+      "Brasa del Barrio",
+      "Forno de Barrio",
+      "La Huerta Urbana",
+      "Pan de Casa",
+      "Pan y Plancha",
+      "Patio de Carbón"
+    ],
+    "count": 6,
+    "sumRating": 25.5,
+    "sumDelivery": 205,
+    "openCount": 6,
+    "averageRating": 4.25,
+    "averageDelivery": 34.166666666666664,
+    "openPercent": 100.0
+  },
+  {
+    "district": "Barranco",
+    "openOnly": false,
+    "ids": [
+      "rest-002",
+      "rest-007",
+      "rest-012",
+      "rest-017",
+      "rest-022",
+      "rest-027",
+      "rest-032",
+      "rest-037"
+    ],
+    "names": [
+      "Marea Limeña",
+      "Entre Panes",
+      "Carboncito",
+      "Costa de Sal",
+      "La Masa Feliz",
+      "Raíz Natural",
+      "Dragón de Jade",
+      "Nikkei del Sol"
+    ],
+    "count": 8,
+    "sumRating": 35.7,
+    "sumDelivery": 255,
+    "openCount": 6,
+    "averageRating": 4.4625,
+    "averageDelivery": 31.875,
+    "openPercent": 75.0
+  }
+]

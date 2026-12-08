@@ -1,0 +1,20 @@
+$ curl --max-time 30 -i https://api.open-meteo.com/v1/forecast?latitude=999&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100    81  100    81    0     0    172      0 --:--:-- --:--:-- --:--:--   172
+100    81  100    81    0     0    172      0 --:--:-- --:--:-- --:--:--   172
+HTTP/1.1 400 Bad Request
+Date: Tue, 08 Dec 2026 03:55:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 81
+Connection: keep-alive
+X-RateLimit-Cost: 1.0
+X-RateLimit-Limit: 600.0
+X-RateLimit-Remaining: 598.0
+X-RateLimit-Reset: 1796702199
+X-RateLimit-Window: 60
+
+{"error":true,"reason":"Latitude must be in range of -90 to 90°. Given: 999.0."}
+Código de salida: 0

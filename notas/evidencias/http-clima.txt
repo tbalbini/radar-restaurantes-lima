@@ -1,0 +1,59 @@
+$ curl --max-time 30 -v https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host api.open-meteo.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 167.114.211.86
+*   Trying 167.114.211.86:443...
+* Connected to api.open-meteo.com (167.114.211.86) port 443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [323 bytes data]
+*  CAfile: /etc/ssl/cert.pem
+*  CApath: none
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [25 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [3419 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [80 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+* ALPN: server accepted http/1.1
+* Server certificate:
+*  subject: CN=*.open-meteo.com
+*  start date: Oct 30 22:42:16 2026 GMT
+*  expire date: Jan 28 22:42:15 2027 GMT
+*  subjectAltName: host "api.open-meteo.com" matched cert's "*.open-meteo.com"
+*  issuer: C=US; O=Let's Encrypt; CN=YE1
+*  SSL certificate verify ok.
+* using HTTP/1.x
+> GET /v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima HTTP/1.1
+> Host: api.open-meteo.com
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Tue, 08 Dec 2026 03:55:39 GMT
+< Content-Type: application/json; charset=utf-8
+< Transfer-Encoding: chunked
+< Connection: keep-alive
+< X-RateLimit-Cost: 1.0
+< X-RateLimit-Limit: 600.0
+< X-RateLimit-Remaining: 599.0
+< X-RateLimit-Reset: 1796702199
+< X-RateLimit-Window: 60
+< 
+{ [397 bytes data]
+
+100   385    0   385    0     0    864      0 --:--:-- --:--:-- --:--:--   865
+* Connection #0 to host api.open-meteo.com left intact
+{"latitude":-12.056238,"longitude":-77.06198,"generationtime_ms":0.1093149185180664,"utc_offset_seconds":-18000,"timezone":"America/Lima","timezone_abbreviation":"GMT-5","elevation":148.0,"current_units":{"time":"iso8601","interval":"seconds","temperature_2m":"°C","weather_code":"wmo code"},"current":{"time":"2026-12-07T22:45","interval":900,"temperature_2m":25.2,"weather_code":3}}
+Código de salida: 0

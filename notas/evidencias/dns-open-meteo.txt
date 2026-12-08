@@ -1,0 +1,10 @@
+$ nslookup api.open-meteo.com
+Server:		200.48.225.130
+Address:	200.48.225.130#53
+
+Non-authoritative answer:
+Name:	api.open-meteo.com
+Address: 167.114.211.86
+
+
+Código de salida: 0

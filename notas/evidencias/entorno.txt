@@ -1,0 +1,23 @@
+$ sh -c pwd; ls -la; which node; node -v; which pnpm; pnpm -v; echo "$PATH"
+/Users/miguelangelbalbin/Desktop/Web Development Foundations
+total 56
+drwxr-xr-x  13 miguelangelbalbin  staff    416 Dec  7 22:55 .
+drwx------@ 20 miguelangelbalbin  staff    640 Dec  7 22:49 ..
+drwxr-xr-x@ 13 miguelangelbalbin  staff    416 Dec  7 22:55 .git
+drwxr-xr-x@  3 miguelangelbalbin  staff     96 Dec  7 22:55 .github
+-rw-r--r--@  1 miguelangelbalbin  staff     89 Dec  7 22:55 .gitignore
+drwxr-xr-x@  8 miguelangelbalbin  staff    256 Dec  7 22:55 node_modules
+drwxr-xr-x@  4 miguelangelbalbin  staff    128 Dec  7 22:55 notas
+-rw-r--r--@  1 miguelangelbalbin  staff    586 Dec  7 22:55 package.json
+-rw-r--r--@  1 miguelangelbalbin  staff  15911 Dec  7 22:55 pnpm-lock.yaml
+drwxr-xr-x@  3 miguelangelbalbin  staff     96 Dec  7 22:55 public
+drwxr-xr-x@  2 miguelangelbalbin  staff     64 Dec  7 22:55 src
+drwxr-xr-x@  2 miguelangelbalbin  staff     64 Dec  7 22:55 tests
+-rw-r--r--@  1 miguelangelbalbin  staff     83 Dec  7 22:55 vite.config.js
+/Users/miguelangelbalbin/.nvm/versions/node/v24.14.0/bin/node
+v24.14.0
+/opt/homebrew/bin/pnpm
+9.14.2
+/Users/miguelangelbalbin/.local/bin:/Users/miguelangelbalbin/.codeium/windsurf/bin:/Users/miguelangelbalbin/.bun/bin:/Users/miguelangelbalbin/miniconda3/bin:/Users/miguelangelbalbin/.nvm/versions/node/v24.14.0/bin:/Users/miguelangelbalbin/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/Library/Frameworks/Python.framework/Versions/3.10/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/go/bin:/Users/miguelangelbalbin/.codex/tmp/arg0-macos/codex-arg0p68s6r:/Users/miguelangelbalbin/.local/bin:/Users/miguelangelbalbin/go/bin:/Users/miguelangelbalbin/.local/opt/go/bin:/Users/miguelangelbalbin/.codeium/windsurf/bin:/Users/miguelangelbalbin/.bun/bin:/Users/miguelangelbalbin/miniconda3/bin:/Users/miguelangelbalbin/.nvm/versions/node/v24.14.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/Library/Frameworks/Python.framework/Versions/3.10/bin:/Users/miguelangelbalbin/.cargo/bin:/Users/miguelangelbalbin/.rvm/bin:/Users/miguelangelbalbin/.cursor/extensions/openai.chatgpt-26.1201.41126-darwin-arm64/bin/macos-aarch64:/Users/miguelangelbalbin/.rvm/bin
+
+Código de salida: 0
