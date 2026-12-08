@@ -163,6 +163,9 @@ label:has(select)::after { content: ""; position: absolute; bottom: 19px; right:
   .intro-description { font-size: 1rem; margin-top: 16px; }
   .location-line { flex-wrap: wrap; gap: 7px; font-size: 0.75rem; }
   .weather { padding: 20px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .kpi { padding: 18px; }
+  .kpi > strong { font-size: 2rem; }
   .explore { margin-top: 40px; }
   .section-heading h2 { font-size: 1.5rem; }
   .filters { padding: 20px; gap: 16px; }
