@@ -1,5 +1,7 @@
 # Revisión del starter kit
 
+Revisión cerrada el 8 de diciembre de 2026, America/Lima.
+
 El kit se recibió después de la primera entrega. Se revisaron `LEEME.md`, el esqueleto HTML, los TODOs de JavaScript y CSS, la plantilla de bitácora, el dataset y los módulos y workflow de la solución de referencia. Se aplicaron las diferencias funcionales a la implementación existente.
 
 | Aspecto | Diferencia encontrada | Ajuste |

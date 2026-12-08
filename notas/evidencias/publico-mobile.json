@@ -5,44 +5,44 @@
     "width": 375,
     "height": 812
   },
-  "weather": "☁\n25°C\nNublado\n\nObservación: 07/12 · 23:00 h · Lima",
+  "weather": "☁\n25°C\nNublado\n\nHumedad 80% · sin precipitación\n\nObservación: 08/12 · 00:00 h · Lima",
   "requests": [
     "https://tbalbini.github.io/radar-restaurantes-lima/data/restaurants.json",
-    "https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima"
+    "https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=America/Lima"
   ],
   "responses": [
     {
       "url": "https://tbalbini.github.io/radar-restaurantes-lima/data/restaurants.json",
       "status": 200,
       "headers": {
-        "x-fastly-request-id": "13754803bdb803f6a632d5e5069df361f2d307fe",
+        "x-fastly-request-id": "245c945ffb79f958114376bcf8b20f7f89a29ac9",
         "content-encoding": "gzip",
-        "etag": "W/\"6b178390-271a\"",
+        "etag": "W/\"6b178ee5-278e\"",
         "age": "0",
-        "x-github-request-id": "90C4:7459F:5644E7:6D49EF:6B1783AB",
-        "expires": "Tue, 08 Dec 2026 04:22:28 GMT",
+        "x-github-request-id": "0E3C:1BD3D4:AD7D2C:BF223B:6B178F04",
+        "expires": "Tue, 08 Dec 2026 05:10:54 GMT",
         "x-proxy-cache": "MISS",
         "x-cache": "HIT",
-        "date": "Tue, 08 Dec 2026 04:13:32 GMT",
+        "date": "Tue, 08 Dec 2026 05:00:54 GMT",
         "content-type": "application/json; charset=utf-8",
-        "last-modified": "Tue, 08 Dec 2026 04:12:00 GMT",
-        "x-served-by": "cache-lim-spjc1280034-LIM",
-        "x-cache-hits": "0",
+        "last-modified": "Tue, 08 Dec 2026 05:00:21 GMT",
+        "x-served-by": "cache-lim-spjc1280044-LIM",
+        "x-cache-hits": "1",
         "vary": "Accept-Encoding",
         "strict-transport-security": "max-age=31556952",
         "cache-control": "max-age=600",
         "x-github-edge-region": "iad",
-        "x-timer": "S1796703212.351762,VS0,VE106",
+        "x-timer": "S1796706055.690026,VS0,VE103",
         "via": "1.1 varnish",
         "accept-ranges": "bytes",
         "access-control-allow-origin": "*",
-        "content-length": "1519",
+        "content-length": "1517",
         "x-origin-cache": "HIT",
         "server": "GitHub.com"
       }
     },
     {
-      "url": "https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=America/Lima",
       "status": 200,
       "headers": {
         "transfer-encoding": "chunked",
@@ -50,13 +50,13 @@
         "access-control-expose-headers": "x-ratelimit-cost, x-ratelimit-limit, x-ratelimit-remaining, x-ratelimit-reset, x-ratelimit-window, retry-after",
         "content-encoding": "deflate",
         "connection": "keep-alive",
-        "x-ratelimit-reset": "1796703219",
+        "x-ratelimit-reset": "1796706099",
         "access-control-allow-methods": "GET, POST, OPTIONS",
-        "x-ratelimit-remaining": "597.0",
+        "x-ratelimit-remaining": "599.0",
         "x-ratelimit-cost": "1.0",
         "access-control-allow-origin": "*",
         "x-ratelimit-window": "60",
-        "date": "Tue, 08 Dec 2026 04:13:32 GMT",
+        "date": "Tue, 08 Dec 2026 05:00:55 GMT",
         "x-ratelimit-limit": "600.0",
         "content-type": "application/json; charset=utf-8",
         "access-control-allow-headers": "accept, authorization, content-type, origin, x-requested-with, user-agent, access-control-allow-origin, range, if-match, if-unmodified-since"
@@ -64,11 +64,11 @@
     }
   ],
   "errors": [],
-  "visible": 6,
+  "visible": 4,
   "kpis": {
     "rating": "4.3",
-    "delivery": "34",
+    "delivery": "37",
     "open": "100%"
   },
-  "checkedAt": "2026-12-08T04:13:33.495Z"
+  "checkedAt": "2026-12-08T05:00:55.654Z"
 }

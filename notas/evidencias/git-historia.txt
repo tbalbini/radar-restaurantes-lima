@@ -1,3 +1,8 @@
+*   837264a merge: incorporar y verificar el starter kit original
+|\
+| * 4bf0978 fix: alinear datos contrato y tarjetas con el starter kit original
+|/
+* 7a46054 docs: registrar publicación verificada con clima real y consola limpia
 * 3b9e26c fix: pulir precios y verificar rutas relativas de publicación
 * ab3f9ab ci: verificar y desplegar automáticamente main en GitHub Pages
 * 0cfe383 Revert "docs: publicar cambio temporal para practicar revert seguro"
@@ -8,18 +13,18 @@
 * b9e649f test: capturar temas y filtros y comprobar la restricción de file origin
 * 723bf9f style: acomodar los cuatro indicadores en dos columnas móviles
 *   8a04407 Merge pull request #1 from tbalbini/test/verificacion-dashboard
-|\  
+|\
 | * 4cf7459 test: verificar cálculos contratos y 18 flujos en móvil y escritorio
-|/  
+|/
 *   24929ea merge: resolver conflicto real de marca manteniendo el color accesible
-|\  
+|\
 | * 2b98d8a style: probar una variante terracota de la marca
 * | 8eabd85 style: ajustar marca por legibilidad sobre superficies claras
-|/  
+|/
 *   6e8b992 merge: filtros reproducibles mediante URL
-|\  
+|\
 | * 6142d6c feat: persistir filtros en query string y restaurar enlaces compartidos
-|/  
+|/
 * 3eaa00a style: diseñar sistema visual responsive con tokens Flexbox y Grid
 * b645d86 build: configurar Vite pnpm y scripts de desarrollo y pruebas
 * 982b341 feat: conectar filtros reactivos y estados vacíos de carga y error

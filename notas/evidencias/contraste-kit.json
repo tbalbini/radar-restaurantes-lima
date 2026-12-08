@@ -39,5 +39,10 @@
   "metadata": {
     "generatedAt": "2026-12-01",
     "currency": "PEN"
+  },
+  "publishedDataset": {
+    "url": "https://tbalbini.github.io/radar-restaurantes-lima/data/restaurants.json",
+    "httpStatus": 200,
+    "sha256": "c7fac0dfb07178370f9706b7d927cbb190b71ed7ad67e2fdc8c469fd48f64373"
   }
 }
