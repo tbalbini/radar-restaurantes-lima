@@ -1,0 +1,198 @@
+{
+  "siteUrl": "https://tbalbini.github.io/radar-restaurantes-lima/",
+  "repositoryUrl": "https://github.com/tbalbini/radar-restaurantes-lima",
+  "verifiedAt": "2026-12-08T04:15:48.112120+00:00",
+  "applicationCommit": "3b9e26c19bff5da29b2bb724fa192d2cf90fe600",
+  "workflow": {
+    "conclusion": "success",
+    "headSha": "3b9e26c19bff5da29b2bb724fa192d2cf90fe600",
+    "jobs": [
+      {
+        "completedAt": "2026-12-08T04:11:48Z",
+        "conclusion": "success",
+        "databaseId": 147201749816,
+        "name": "build",
+        "startedAt": "2026-12-08T04:11:08Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-08T04:11:11Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-08T04:11:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:12Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-08T04:11:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:13Z",
+            "conclusion": "success",
+            "name": "Run pnpm/action-setup@v4",
+            "number": 3,
+            "startedAt": "2026-12-08T04:11:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:15Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 4,
+            "startedAt": "2026-12-08T04:11:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:16Z",
+            "conclusion": "success",
+            "name": "Run pnpm install --frozen-lockfile",
+            "number": 5,
+            "startedAt": "2026-12-08T04:11:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:16Z",
+            "conclusion": "success",
+            "name": "Run pnpm test",
+            "number": 6,
+            "startedAt": "2026-12-08T04:11:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:31Z",
+            "conclusion": "success",
+            "name": "Run pnpm exec playwright install --with-deps chromium",
+            "number": 7,
+            "startedAt": "2026-12-08T04:11:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:42Z",
+            "conclusion": "success",
+            "name": "Run pnpm test:e2e",
+            "number": 8,
+            "startedAt": "2026-12-08T04:11:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:42Z",
+            "conclusion": "success",
+            "name": "Run pnpm build",
+            "number": 9,
+            "startedAt": "2026-12-08T04:11:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:43Z",
+            "conclusion": "success",
+            "name": "Configurar Pages",
+            "number": 10,
+            "startedAt": "2026-12-08T04:11:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:44Z",
+            "conclusion": "success",
+            "name": "Subir sitio estático",
+            "number": 11,
+            "startedAt": "2026-12-08T04:11:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:44Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 20,
+            "startedAt": "2026-12-08T04:11:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:44Z",
+            "conclusion": "success",
+            "name": "Post Run pnpm/action-setup@v4",
+            "number": 21,
+            "startedAt": "2026-12-08T04:11:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:45Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 22,
+            "startedAt": "2026-12-08T04:11:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:11:45Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-12-08T04:11:45Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/tbalbini/radar-restaurantes-lima/actions/runs/47984572290/job/147201749816"
+      },
+      {
+        "completedAt": "2026-12-08T04:12:06Z",
+        "conclusion": "success",
+        "databaseId": 147202066490,
+        "name": "deploy",
+        "startedAt": "2026-12-08T04:11:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-08T04:11:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-08T04:11:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:12:05Z",
+            "conclusion": "success",
+            "name": "Publicar en GitHub Pages",
+            "number": 2,
+            "startedAt": "2026-12-08T04:11:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T04:12:05Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 3,
+            "startedAt": "2026-12-08T04:12:05Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/tbalbini/radar-restaurantes-lima/actions/runs/47984572290/job/147202066490"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/tbalbini/radar-restaurantes-lima/actions/runs/47984572290"
+  },
+  "pullRequest": {
+    "mergedAt": "2026-12-08T04:03:20Z",
+    "state": "MERGED",
+    "url": "https://github.com/tbalbini/radar-restaurantes-lima/pull/1"
+  },
+  "unitTests": 10,
+  "browserTests": 20,
+  "liveBrowserTests": 2,
+  "lighthouseAccessibility": 100,
+  "mergedBranches": [
+    "feat/filtros-en-url",
+    "style/color-marca",
+    "test/verificacion-dashboard"
+  ],
+  "commitsAtVerification": 26,
+  "httpStatus": 200,
+  "liveWeatherVerified": true,
+  "consoleErrors": []
+}

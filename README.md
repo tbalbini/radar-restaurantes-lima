@@ -81,6 +81,8 @@ Se verificaron los cuatro KPIs con dos combinaciones contadas de forma independi
 
 Las capturas automatizadas usan un clima fijo para ser reproducibles; la aplicación utiliza el clima real. Las salidas y el informe completo están en [notas/evidencias](notas/evidencias).
 
+Resultado final: **10 pruebas unitarias, 20 de navegador y 2 comprobaciones de producción con clima real**, todas correctas. La instalación y build también pasaron en un clon limpio. [Registro de publicación](notas/evidencias/publicacion.json).
+
 ## Publicación
 
 Pages utiliza **GitHub Actions** como fuente. El workflow verifica PR y main; publica únicamente main tras pasar las pruebas. `base: './'` y `fetch('data/restaurants.json')` mantienen las rutas correctas bajo el nombre del repositorio. `dist/` y `node_modules/` no se suben a Git.

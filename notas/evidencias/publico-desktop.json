@@ -1,0 +1,74 @@
+{
+  "url": "https://tbalbini.github.io/radar-restaurantes-lima/?district=Miraflores&openOnly=on",
+  "httpStatus": 200,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "weather": "☁\n25°C\nNublado\n\nObservación: 07/12 · 23:00 h · Lima",
+  "requests": [
+    "https://tbalbini.github.io/radar-restaurantes-lima/data/restaurants.json",
+    "https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima"
+  ],
+  "responses": [
+    {
+      "url": "https://tbalbini.github.io/radar-restaurantes-lima/data/restaurants.json",
+      "status": 200,
+      "headers": {
+        "x-fastly-request-id": "fcce7cf4ffba1e70a4418b8cf37ef9decfec7601",
+        "content-encoding": "gzip",
+        "etag": "W/\"6b178390-271a\"",
+        "age": "0",
+        "x-github-request-id": "90C4:7459F:5644E7:6D49EF:6B1783AB",
+        "expires": "Tue, 08 Dec 2026 04:22:28 GMT",
+        "x-proxy-cache": "MISS",
+        "x-cache": "HIT",
+        "date": "Tue, 08 Dec 2026 04:13:32 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "last-modified": "Tue, 08 Dec 2026 04:12:00 GMT",
+        "x-served-by": "cache-lim-spjc1280021-LIM",
+        "x-cache-hits": "0",
+        "vary": "Accept-Encoding",
+        "strict-transport-security": "max-age=31556952",
+        "cache-control": "max-age=600",
+        "x-github-edge-region": "iad",
+        "x-timer": "S1796703212.314459,VS0,VE144",
+        "via": "1.1 varnish",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "1519",
+        "x-origin-cache": "HIT",
+        "server": "GitHub.com"
+      }
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "access-control-max-age": "600",
+        "access-control-expose-headers": "x-ratelimit-cost, x-ratelimit-limit, x-ratelimit-remaining, x-ratelimit-reset, x-ratelimit-window, retry-after",
+        "content-encoding": "deflate",
+        "connection": "keep-alive",
+        "x-ratelimit-reset": "1796703219",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "x-ratelimit-remaining": "598.0",
+        "x-ratelimit-cost": "1.0",
+        "access-control-allow-origin": "*",
+        "x-ratelimit-window": "60",
+        "date": "Tue, 08 Dec 2026 04:13:32 GMT",
+        "x-ratelimit-limit": "600.0",
+        "content-type": "application/json; charset=utf-8",
+        "access-control-allow-headers": "accept, authorization, content-type, origin, x-requested-with, user-agent, access-control-allow-origin, range, if-match, if-unmodified-since"
+      }
+    }
+  ],
+  "errors": [],
+  "visible": 6,
+  "kpis": {
+    "rating": "4.3",
+    "delivery": "34",
+    "open": "100%"
+  },
+  "checkedAt": "2026-12-08T04:13:33.037Z"
+}

@@ -1,0 +1,11 @@
+
+Running 2 tests using 2 workers
+
+(node:25169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › ../../../../private/var/folders/b9/fj8v8lss4qz6qdz480m0kzv80000gn/T/radar-publico-rfzzcof_/publico.spec.mjs:6:1 › sitio público: datos, clima real, filtros persistentes y consola limpia (1.5s)
+  ✓  2 [mobile] › ../../../../private/var/folders/b9/fj8v8lss4qz6qdz480m0kzv80000gn/T/radar-publico-rfzzcof_/publico.spec.mjs:6:1 › sitio público: datos, clima real, filtros persistentes y consola limpia (2.2s)
+
+  2 passed (6.7s)

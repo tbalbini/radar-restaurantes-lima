@@ -1,0 +1,11 @@
+Observación de DevTools en Google Chrome for Testing, realizada mediante la interfaz nativa.
+URL: https://tbalbini.github.io/radar-restaurantes-lima/
+Filtro: resource-type:fetch
+
+restaurants.json — HTTP 200 OK — fetch — 3 ms — disk cache, 10.0 kB
+forecast?latitude=-12.05&longitude=-77.04&current=temperature_2m,weather_code&timezone=America/Lima — HTTP 200 OK — fetch — 110 ms — 1.0 kB transferidos
+
+Pie de Network: 2 / 6 requests; Finish: 224 ms.
+Las otras cuatro solicitudes son el documento HTML, JavaScript, CSS y favicon.
+Se observó el widget con 25 °C, Nublado, observación 07/12 23:00 h Lima.
+La captura visual de la ventana se entregó en la conversación mediante Computer Use.

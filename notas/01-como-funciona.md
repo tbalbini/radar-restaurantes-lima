@@ -206,6 +206,8 @@ El navegador de los tests locales es Google Chrome instalado. En CI se instala C
 - Axe revisa WCAG A/AA en claro y oscuro, a 375 y 1440 px; no detectó violaciones. Es una revisión automática, no sustituye una evaluación completa con usuarios.
 - Lighthouse Accessibility obtuvo **100/100**. El informe completo está en [lighthouse.json](evidencias/lighthouse.json); se ejecutó con Chrome headless y la API real.
 - Para inspeccionar manualmente: Network → Fetch/XHR; ver `restaurants.json` y `forecast`. En Sources → `src/logic.js`, breakpoint en `applyFilters`; cambiar distrito y revisar `filters`. En Elements → Computed, consultar `box-sizing`; en Styles, comprobar `.badge[hidden]`. Las capturas de UI anteriores son del navegador automatizado; no se presentan como capturas manuales del panel DevTools.
+- También se abrió **DevTools real de la versión pública** en Google Chrome for Testing. Con `resource-type:fetch`, Network mostró **2 / 6 requests**: `restaurants.json` (200, 3 ms, caché de disco) y `forecast` (200, 110 ms, 1.0 kB transferidos). La captura de ventana se mostró en la conversación; el registro está en [devtools-network.txt](evidencias/devtools-network.txt). Es independiente de las capturas de tests con clima simulado.
+- La verificación pública sin mocks pasó a 375 y 1440 px: clima real, filtros, KPIs, URL persistente tras recarga y consola sin errores. Evidencias: [pruebas-publicas.txt](evidencias/pruebas-publicas.txt), [escritorio](evidencias/publico-desktop.json), [móvil](evidencias/publico-mobile.json), [captura pública en escritorio](evidencias/publico-desktop.png) y [móvil](evidencias/publico-mobile.png).
 
 ## Fase 5 — Historia, ramas y publicación
 

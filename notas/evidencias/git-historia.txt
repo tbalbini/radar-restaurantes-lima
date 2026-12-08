@@ -1,0 +1,32 @@
+* 3b9e26c fix: pulir precios y verificar rutas relativas de publicación
+* ab3f9ab ci: verificar y desplegar automáticamente main en GitHub Pages
+* 0cfe383 Revert "docs: publicar cambio temporal para practicar revert seguro"
+* dc1d201 docs: publicar cambio temporal para practicar revert seguro
+* db9e989 docs: registrar staging por hunks y restauración verificados
+* 9a1b53f docs: preparar archivo acotado para practicar staging parcial
+* 3138376 docs: completar bitácora de cinco fases README y evidencias propias
+* b9e649f test: capturar temas y filtros y comprobar la restricción de file origin
+* 723bf9f style: acomodar los cuatro indicadores en dos columnas móviles
+*   8a04407 Merge pull request #1 from tbalbini/test/verificacion-dashboard
+|\  
+| * 4cf7459 test: verificar cálculos contratos y 18 flujos en móvil y escritorio
+|/  
+*   24929ea merge: resolver conflicto real de marca manteniendo el color accesible
+|\  
+| * 2b98d8a style: probar una variante terracota de la marca
+* | 8eabd85 style: ajustar marca por legibilidad sobre superficies claras
+|/  
+*   6e8b992 merge: filtros reproducibles mediante URL
+|\  
+| * 6142d6c feat: persistir filtros en query string y restaurar enlaces compartidos
+|/  
+* 3eaa00a style: diseñar sistema visual responsive con tokens Flexbox y Grid
+* b645d86 build: configurar Vite pnpm y scripts de desarrollo y pruebas
+* 982b341 feat: conectar filtros reactivos y estados vacíos de carga y error
+* 8080d00 feat: integrar clima de Open-Meteo con carga error y reintento
+* 33ac295 feat: renderizar tarjetas y KPIs con template y textContent
+* 5bed04f feat: cargar y validar el contrato de datos con errores y timeout
+* 5d83274 feat: calcular KPIs y filtros con funciones puras sin mutar los datos
+* 07e7ca2 feat: estructurar dashboard semántico y plantilla de restaurantes
+* 3d0a701 feat: incorporar 40 restaurantes ficticios con IDs únicos
+* de49334 chore: iniciar proyecto con el enunciado y alcance
