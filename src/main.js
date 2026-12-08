@@ -1,14 +1,35 @@
 import { fetchRestaurants } from './data.js';
-import { applyFilters, readFilters } from './logic.js';
+import { applyFilters, readFilters, DEFAULT_FILTERS } from './logic.js';
 import { populateFilters, renderResults, showDataMessage } from './render.js';
 import { loadWeather } from './weather.js';
 
 const form = document.querySelector('#filters');
 const state = { all: [], loaded: false };
 
+function restoreFilters() {
+  const filters = readFilters(Object.fromEntries(new URLSearchParams(location.search)));
+  for (const [name, value] of Object.entries(filters)) {
+    const control = form.elements.namedItem(name);
+    if (name === 'openOnly') control.checked = value;
+    else if (control instanceof HTMLSelectElement) {
+      control.value = [...control.options].some((option) => option.value === value) ? value : DEFAULT_FILTERS[name];
+    } else control.value = value;
+  }
+}
+
+function saveFilters(filters) {
+  const url = new URL(location.href);
+  for (const [key, value] of Object.entries(filters)) {
+    url.searchParams.delete(key);
+    if (value !== DEFAULT_FILTERS[key]) url.searchParams.set(key, value === true ? 'on' : value);
+  }
+  history.replaceState(null, '', url);
+}
+
 function update() {
   if (!state.loaded) return;
   const filters = readFilters(Object.fromEntries(new FormData(form)));
+  saveFilters(filters);
   renderResults(applyFilters(state.all, filters), state.all.length);
 }
 
@@ -23,6 +44,7 @@ async function loadRestaurants() {
   try {
     state.all = await fetchRestaurants();
     populateFilters(form, state.all);
+    restoreFilters();
     state.loaded = true;
     update();
   } catch {
@@ -37,6 +59,9 @@ async function loadRestaurants() {
 
 form.addEventListener('input', update);
 form.addEventListener('change', update);
+// Un control asociado por form="filters" no es descendiente del formulario.
+form.elements.namedItem('sort').addEventListener('change', update);
+window.addEventListener('popstate', () => { if (state.loaded) { restoreFilters(); update(); } });
 // El evento reset ocurre antes de que el navegador restaure los controles.
 form.addEventListener('reset', () => setTimeout(update, 0));
 document.querySelector('#data-action').addEventListener('click', (event) => {
