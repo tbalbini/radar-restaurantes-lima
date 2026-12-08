@@ -2,11 +2,11 @@ export function validateRestaurants(payload) {
   if (!payload || !Array.isArray(payload.restaurants)) throw new Error('El archivo no contiene una lista de restaurantes.');
   const ids = new Set();
   for (const row of payload.restaurants) {
-    if (!row || typeof row.id !== 'string' || !row.id.trim() || ids.has(row.id) ||
+    if (!row || typeof row.id !== 'string' || !/^r\d{3}$/.test(row.id) || ids.has(row.id) ||
       !['name', 'district', 'category'].every((key) => typeof row[key] === 'string' && row[key].trim()) ||
       !Number.isFinite(row.rating) || row.rating < 0 || row.rating > 5 ||
-      !Number.isFinite(row.deliveryMin) || row.deliveryMin <= 0 ||
-      typeof row.isOpen !== 'boolean' || !Number.isInteger(row.priceLevel) || row.priceLevel < 1 || row.priceLevel > 3 ||
+      !Number.isFinite(row.deliveryMinutes) || row.deliveryMinutes <= 0 ||
+      !Number.isFinite(row.deliveryFee) || row.deliveryFee < 0 || typeof row.isOpen !== 'boolean' ||
       !Number.isInteger(row.orders30d) || row.orders30d < 0) {
       throw new Error('Los datos tienen campos inválidos o identificadores duplicados.');
     }

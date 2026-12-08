@@ -1,24 +1,30 @@
 import { computeKpis, hasGoodExperience } from './logic.js';
 
 const CATEGORY_ICONS = {
-  Parrillas: '♨', Marina: '≈', Saludable: '❋', Criolla: '✺',
-  Nikkei: '◈', Italiana: '✳', Hamburguesas: '☷', Chifa: '❖',
+  'Pollo a la brasa': '♨', 'Ceviche y mariscos': '≈', Saludable: '❋', 'Postres y café': '✺',
+  'Sushi y nikkei': '◈', Pizza: '✳', Hamburguesas: '☷', Chifa: '❖',
 };
+const decimal = new Intl.NumberFormat('es-PE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const integer = new Intl.NumberFormat('es-PE');
+const percent = new Intl.NumberFormat('es-PE', { style: 'percent', maximumFractionDigits: 0 });
+const pen = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
 
 export function populateFilters(form, restaurants) {
   for (const key of ['district', 'category']) {
     const options = [...new Set(restaurants.map((restaurant) => restaurant[key]))].toSorted((a, b) => a.localeCompare(b, 'es'));
     const select = form.elements.namedItem(key);
     select.replaceChildren(select.options[0], ...options.map((value) => new Option(value, value)));
+    document.querySelector(`#${key}-count`).textContent = `${options.length} ${key === 'district' ? 'distritos' : 'categorías'}`;
   }
+  document.querySelector('#restaurant-count').textContent = `${restaurants.length} posibilidades`;
 }
 
 export function renderResults(restaurants, total) {
   const kpis = computeKpis(restaurants);
-  document.querySelector('#kpi-count').textContent = kpis.count;
-  document.querySelector('#kpi-rating').textContent = kpis.averageRating?.toFixed(1) ?? '—';
-  document.querySelector('#kpi-delivery').textContent = kpis.averageDelivery === null ? '—' : `${Math.round(kpis.averageDelivery)}`;
-  document.querySelector('#kpi-open').textContent = kpis.openPercent === null ? '—' : `${Math.round(kpis.openPercent)}%`;
+  document.querySelector('#kpi-count').textContent = integer.format(kpis.count);
+  document.querySelector('#kpi-rating').textContent = kpis.avgRating === null ? '—' : decimal.format(kpis.avgRating);
+  document.querySelector('#kpi-delivery').textContent = kpis.avgDelivery === null ? '—' : integer.format(Math.round(kpis.avgDelivery));
+  document.querySelector('#kpi-open').textContent = kpis.pctOpen === null ? '—' : percent.format(kpis.pctOpen);
   document.querySelector('.kpis').setAttribute('aria-busy', 'false');
   document.querySelector('#results-summary').textContent = `${restaurants.length} de ${total} restaurantes · Datos ficticios`;
 
@@ -26,6 +32,7 @@ export function renderResults(restaurants, total) {
   const template = document.querySelector('#restaurant-template');
   for (const restaurant of restaurants) {
     const card = template.content.cloneNode(true);
+    card.querySelector('.restaurant-card').dataset.id = restaurant.id;
     card.querySelector('.card-name').textContent = restaurant.name;
     card.querySelector('.card-category').textContent = restaurant.category;
     card.querySelector('.card-location').textContent = restaurant.district;
@@ -34,11 +41,10 @@ export function renderResults(restaurants, total) {
     const availability = card.querySelector('.availability');
     availability.textContent = restaurant.isOpen ? 'Abierto' : 'Cerrado';
     availability.classList.toggle('is-open', restaurant.isOpen);
-    card.querySelector('.card-rating').textContent = restaurant.rating.toFixed(1);
-    card.querySelector('.card-delivery').textContent = `${restaurant.deliveryMin} min`;
-    const price = card.querySelector('.card-price');
-    price.textContent = Array(restaurant.priceLevel).fill('S/').join(' ');
-    price.setAttribute('aria-label', `Nivel de precio ${restaurant.priceLevel} de 3`);
+    card.querySelector('.card-rating').textContent = decimal.format(restaurant.rating);
+    card.querySelector('.card-delivery').textContent = `${integer.format(restaurant.deliveryMinutes)} min`;
+    card.querySelector('.card-fee').textContent = restaurant.deliveryFee === 0 ? 'Gratis' : pen.format(restaurant.deliveryFee);
+    card.querySelector('.card-orders').textContent = integer.format(restaurant.orders30d);
     card.querySelector('.card-good').hidden = !hasGoodExperience(restaurant);
     fragment.append(card);
   }

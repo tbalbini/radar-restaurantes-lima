@@ -59,6 +59,7 @@ async function loadRestaurants() {
 
 form.addEventListener('input', update);
 form.addEventListener('change', update);
+form.addEventListener('submit', (event) => event.preventDefault());
 // Un control asociado por form="filters" no es descendiente del formulario.
 form.elements.namedItem('sort').addEventListener('change', update);
 window.addEventListener('popstate', () => { if (state.loaded) { restoreFilters(); update(); } });
