@@ -1,0 +1,22 @@
+
+> radar-restaurantes-lima@1.0.0 test /Users/miguelangelbalbin/Desktop/Web Development Foundations
+> node --test tests/*.test.js
+
+✔ el contrato contiene 40 restaurantes válidos con IDs únicos (0.534375ms)
+✔ rechaza estructura, campos, números e IDs inválidos (0.184917ms)
+✔ calcula los cuatro KPIs y usa null cuando no hay resultados (0.710375ms)
+✔ combina texto sin acentos, distrito, categoría y disponibilidad (1.382125ms)
+✔ todos los órdenes conservan el dataset original (7.778458ms)
+✔ el badge respeta ambas fronteras inclusive (0.075625ms)
+✔ normaliza filtros y rechaza un orden desconocido (0.093542ms)
+✔ clasifica códigos WMO y contempla un código desconocido (0.421208ms)
+✔ un HTTP fallido se rechaza aunque fetch resuelva (0.500625ms)
+✔ un fallo de red se propaga para mostrar el reintento (0.152125ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.715042

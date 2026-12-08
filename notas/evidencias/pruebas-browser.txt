@@ -1,0 +1,51 @@
+
+> radar-restaurantes-lima@1.0.0 test:e2e /Users/miguelangelbalbin/Desktop/Web Development Foundations
+> playwright test
+
+[WebServer] (node:22835) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22906) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 4 workers
+
+(node:22941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22943) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop] › tests/browser/dashboard.spec.js:61:1 › datos inválidos de URL se normalizan sin romper la carga (1.5s)
+  ✓   3 [desktop] › tests/browser/dashboard.spec.js:12:1 › carga 40 cards con exactamente dos solicitudes de datos y sin errores JS (1.7s)
+  ✓   4 [desktop] › tests/browser/dashboard.spec.js:25:1 › KPIs coinciden con conteos independientes en dos combinaciones (2.0s)
+  ✓   1 [desktop] › tests/browser/dashboard.spec.js:40:1 › texto, categoría, orden, reset y URL compartida funcionan juntos (2.4s)
+  ✓   6 [desktop] › tests/browser/dashboard.spec.js:77:1 › un HTTP 500 de datos muestra error y reintento recupera la lista (720ms)
+  ✓   5 [desktop] › tests/browser/dashboard.spec.js:67:1 › un fallo del clima no afecta restaurantes y permite reintentar (838ms)
+  ✓   7 [desktop] › tests/browser/dashboard.spec.js:87:1 › se ven ambos estados de carga con respuestas demoradas (709ms)
+  ✓   8 [desktop] › tests/browser/dashboard.spec.js:101:1 › datos externos se muestran como texto y los badges obedecen los umbrales (512ms)
+(node:23010) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23009) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [mobile] › tests/browser/dashboard.spec.js:12:1 › carga 40 cards con exactamente dos solicitudes de datos y sin errores JS (1.3s)
+  ✓  10 [mobile] › tests/browser/dashboard.spec.js:25:1 › KPIs coinciden con conteos independientes en dos combinaciones (1.6s)
+  ✓  12 [mobile] › tests/browser/dashboard.spec.js:40:1 › texto, categoría, orden, reset y URL compartida funcionan juntos (1.9s)
+  ✓  13 [mobile] › tests/browser/dashboard.spec.js:61:1 › datos inválidos de URL se normalizan sin romper la carga (749ms)
+  ✓  14 [mobile] › tests/browser/dashboard.spec.js:67:1 › un fallo del clima no afecta restaurantes y permite reintentar (887ms)
+  ✓   9 [desktop] › tests/browser/dashboard.spec.js:111:1 › accesibilidad automática y teclado en tema claro y oscuro (4.6s)
+  ✓  16 [mobile] › tests/browser/dashboard.spec.js:87:1 › se ven ambos estados de carga con respuestas demoradas (979ms)
+  ✓  15 [mobile] › tests/browser/dashboard.spec.js:77:1 › un HTTP 500 de datos muestra error y reintento recupera la lista (1.3s)
+  ✓  17 [mobile] › tests/browser/dashboard.spec.js:101:1 › datos externos se muestran como texto y los badges obedecen los umbrales (868ms)
+(node:23065) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [mobile] › tests/browser/dashboard.spec.js:111:1 › accesibilidad automática y teclado en tema claro y oscuro (2.3s)
+
+  18 passed (14.4s)
